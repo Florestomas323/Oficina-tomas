@@ -1,8 +1,18 @@
 # Tomas Flores — https://tomasflores.com
-# Los rastreadores de búsqueda y de IA pueden leer el sitio.
+# Los rastreadores de búsqueda y de IA pueden leer el sitio público.
 # El panel de administración no es público.
 
 User-agent: *
+Allow: /
+Disallow: /panel
+Disallow: /panel.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /panel
+Disallow: /panel.html
+
+User-agent: ChatGPT-User
 Allow: /
 Disallow: /panel
 Disallow: /panel.html
