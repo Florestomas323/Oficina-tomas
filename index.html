@@ -150,6 +150,7 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="efectos.css">
 <style>
   :root{
     /* 60% #E9E7E3 Gris Porcelana · 30% #B8AEA2 Taupe Seta (cards #C4BBB0) · 10% #6B2BFF Ultra Violeta */
@@ -1519,6 +1520,26 @@
   .px-btn svg{width:18px;height:18px}
   @media(max-width:760px){.px-grid{grid-template-columns:1fr}.px-cta .px-btn{width:100%;max-width:420px}}
 
+  /* ================================================================
+     EFECTOS DE SCROLL — ajustes del sitio (la mecanica esta en efectos.css)
+     Todo queda por debajo del menu (z 50), la barra inferior (z 60) y el
+     boton de WhatsApp (z 90): las tarjetas usan z 1 a 10.
+     ================================================================ */
+  /* Testimonios apilados: el carrusel horizontal pasa a columna */
+  .rev-track.fx-stack{overflow:visible;scroll-snap-type:none;max-width:640px;margin:0;padding:4px 0 18px;gap:6vh}
+  .rev-card.fx-card{flex:none;width:100%;max-width:none;min-height:270px;padding:28px 26px;transition:none}
+  .rev-card.fx-card .rev-txt{font-size:clamp(16px,4.3vw,18px)}
+  /* Un testimonio mas alto que la pantalla no se fija: asi se lee completo */
+  .rev-card.fx-card.fx-alta{position:relative;top:auto !important}
+  /* Foto que crece: alto reservado desde el CSS para que la pagina no salte */
+  .fx-scale{height:200vh;margin-top:-12vh;pointer-events:none} /* es decorativa: nunca intercepta un toque */
+  .fx-scale-frame{transform:scale(.35)}
+  .fx-scale-frame img{object-position:50% 34%}
+  /* Sobre mi: conserva la tipografia del sitio */
+  .about-txt .fx-highlight{margin-left:0;margin-right:0;padding:0;font-weight:400}
+  .about-txt p.body.fx-highlight{font-size:clamp(18px,4.8vw,21px);line-height:1.5;font-weight:500}
+  @media(prefers-reduced-motion:reduce){.fx-scale{height:100vh !important;margin-top:56px}}
+
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>
@@ -1792,12 +1813,12 @@
       <p>Estas son experiencias compartidas por personas a quienes he acompañado durante su demostración y después de recibir sus productos.</p>
       <p class="rev-note">Cada testimonio fue enviado directamente por el cliente y solo puede haberse editado para mejorar su claridad, sin cambiar su experiencia.</p>
     </div>
-  <div class="rev-track rv" aria-label="Opiniones de clientes" id="revTrack">
-    <article class="rev-card"><div class="rev-top"><span class="avatar" style="background:#7A649E">MG</span><div><div class="rev-name">María G.</div><div class="rev-sub">Cliente desde 2024</div></div></div><div class="stars" aria-label="5 estrellas">★★★★★</div><p class="rev-txt">La demostración fue increíble. Tomas cocinó para toda mi familia y nos explicó todo con muchísima paciencia. Ahora cocino más rápido y más saludable.</p></article>
-    <article class="rev-card"><div class="rev-top"><span class="avatar" style="background:#7C5CC4">CR</span><div><div class="rev-name">Carlos R.</div><div class="rev-sub">Cliente desde 2023</div></div></div><div class="stars" aria-label="5 estrellas">★★★★★</div><p class="rev-txt">Lo que más valoro es el servicio después de la compra. Tuve una duda con mi olla de presión, le escribí y me respondió en minutos. Así se atiende a un cliente.</p></article>
-    <article class="rev-card"><div class="rev-top"><span class="avatar" style="background:#5E5A8C">AP</span><div><div class="rev-name">Ana P.</div><div class="rev-sub">Cliente desde 2025</div></div></div><div class="stars" aria-label="5 estrellas">★★★★★</div><p class="rev-txt">Las recetas de su página son mi salvación entre semana. Los tamales me quedaron perfectos a la primera con su tamalera y sus consejos.</p></article>
-    <article class="rev-card"><div class="rev-top"><span class="avatar" style="background:#6E6690">LM</span><div><div class="rev-name">Luis M.</div><div class="rev-sub">Cliente desde 2024</div></div></div><div class="stars" aria-label="5 estrellas">★★★★★</div><p class="rev-txt">Comparé con otros distribuidores y me quedé con Tomas por su seriedad. Todo lo que prometió en la demostración se cumplió.</p></article>
-    <article class="rev-card"><div class="rev-top"><span class="avatar" style="background:#5A4E9B">RT</span><div><div class="rev-name">Rosa T.</div><div class="rev-sub">Cliente desde 2023</div></div></div><div class="stars" aria-label="5 estrellas">★★★★★</div><p class="rev-txt">Mi ribeye nunca había quedado así. El sartén es otra cosa y Tomas siempre está pendiente de que le saquemos provecho a todo el equipo.</p></article>
+  <div class="rev-track rv fx-stack" aria-label="Opiniones de clientes" id="revTrack">
+    <article class="rev-card fx-card"><div class="rev-top"><span class="avatar" style="background:#7A649E">MG</span><div><div class="rev-name">María G.</div><div class="rev-sub">Cliente desde 2024</div></div></div><div class="stars" aria-label="5 estrellas">★★★★★</div><p class="rev-txt">La demostración fue increíble. Tomas cocinó para toda mi familia y nos explicó todo con muchísima paciencia. Ahora cocino más rápido y más saludable.</p></article>
+    <article class="rev-card fx-card"><div class="rev-top"><span class="avatar" style="background:#7C5CC4">CR</span><div><div class="rev-name">Carlos R.</div><div class="rev-sub">Cliente desde 2023</div></div></div><div class="stars" aria-label="5 estrellas">★★★★★</div><p class="rev-txt">Lo que más valoro es el servicio después de la compra. Tuve una duda con mi olla de presión, le escribí y me respondió en minutos. Así se atiende a un cliente.</p></article>
+    <article class="rev-card fx-card"><div class="rev-top"><span class="avatar" style="background:#5E5A8C">AP</span><div><div class="rev-name">Ana P.</div><div class="rev-sub">Cliente desde 2025</div></div></div><div class="stars" aria-label="5 estrellas">★★★★★</div><p class="rev-txt">Las recetas de su página son mi salvación entre semana. Los tamales me quedaron perfectos a la primera con su tamalera y sus consejos.</p></article>
+    <article class="rev-card fx-card"><div class="rev-top"><span class="avatar" style="background:#6E6690">LM</span><div><div class="rev-name">Luis M.</div><div class="rev-sub">Cliente desde 2024</div></div></div><div class="stars" aria-label="5 estrellas">★★★★★</div><p class="rev-txt">Comparé con otros distribuidores y me quedé con Tomas por su seriedad. Todo lo que prometió en la demostración se cumplió.</p></article>
+    <article class="rev-card fx-card"><div class="rev-top"><span class="avatar" style="background:#5A4E9B">RT</span><div><div class="rev-name">Rosa T.</div><div class="rev-sub">Cliente desde 2023</div></div></div><div class="stars" aria-label="5 estrellas">★★★★★</div><p class="rev-txt">Mi ribeye nunca había quedado así. El sartén es otra cosa y Tomas siempre está pendiente de que le saquemos provecho a todo el equipo.</p></article>
   </div>
   <p class="rev-note rv">¿Ya cocinas con tu Royal Prestige? <button type="button" class="rev-open" onclick="openReview()" style="font-weight:600;color:var(--ink);border-bottom:1px solid var(--gold);background:none;cursor:pointer">Deja tu reseña ⭐</button></p>
 
@@ -1809,6 +1830,12 @@
     </div>
   </div>
 </section>
+<!-- =============== FOTO QUE CRECE (fx-scale) =============== -->
+<div class="fx-scale" data-scroll="200">
+  <div class="fx-sticky">
+    <div class="fx-scale-frame"><img src="foto-galeria-3.jpg" alt="Tomas sazonando durante una demostración" width="800" height="1066" loading="lazy" decoding="async"></div>
+  </div>
+</div>
 <!-- =============== GALERÍA =============== -->
 <section class="block wrap" id="galeria">
   <div class="block-head">
@@ -1828,6 +1855,19 @@
     <button class="btn btn-solid" data-cal type="button">Reservar mi demostraci&oacute;n</button>
   </div>
 </section>
+<!-- =============== SECUENCIA DE FOTOS (fx-seq) — PREPARADA, SIN ACTIVAR ===============
+Para activarla:
+  1. Sube las fotos numeradas a una carpeta "frames": foto-1.jpg, foto-2.jpg, foto-3.jpg...
+     (JPG de 1200px de ancho como maximo, para que cargue rapido en celular).
+  2. Pon en data-count cuantas fotos son y escribe en alt que se ve en ellas.
+  3. Borra esta explicacion y las marcas de comentario, y deja solo el bloque de abajo.
+
+<div class="fx-seq" data-count="0" data-pattern="frames/foto-{n}.jpg" data-start="1">
+  <div class="fx-sticky">
+    <img class="fx-seq-img" src="frames/foto-1.jpg" alt="">
+  </div>
+</div>
+=============== FIN DE LA SECUENCIA =============== -->
 <!-- =============== CATEGORÍAS DE PRODUCTOS =============== -->
 <section class="block wrap" id="categorias">
   <div class="block-head">
@@ -1977,8 +2017,8 @@
     <div class="about-txt">
       <span class="eyebrow rv">Sobre mí</span>
       <h2 class="rv" id="aboutH">Estoy aquí para servirte, no solo para venderte.</h2>
-      <p class="motto rv" id="aboutMotto">"Más que vender, sirvo."</p>
-      <p class="body rv" id="aboutBody">Soy Tomas. Cuando compras conmigo, no termina la relación: empieza. Recetas, servicio, dudas — cuenta conmigo antes, durante y después.</p>
+      <p class="motto rv fx-highlight" id="aboutMotto">"Más que vender, sirvo."</p>
+      <p class="body rv fx-highlight" id="aboutBody">Soy Tomas. Cuando compras conmigo, no termina la relación: empieza. Recetas, servicio, dudas — cuenta conmigo antes, durante y después.</p>
     </div>
   </div>
 </section>
@@ -2536,7 +2576,7 @@ try{
   const rt = document.getElementById("revTrack");
   if(revs.length && rt){
     rt.innerHTML = revs.map(v=>
-      '<article class="rev-card"><div class="rev-top">'+
+      '<article class="rev-card fx-card"><div class="rev-top">'+
       '<span class="avatar" style="background:'+(v.color||"#8A6FB4")+'">'+esc(v.ini)+'</span>'+
       '<div><div class="rev-name">'+esc(v.name)+(v.city?' <span class="rev-city">\u00b7 '+esc(v.city)+'</span>':'')+'</div><div class="rev-sub">'+esc(v.sub)+'</div></div></div>'+
       '<div class="stars" aria-label="'+(v.stars||5)+' estrellas">'+"★".repeat(v.stars||5)+'</div>'+
@@ -2545,6 +2585,8 @@ try{
       '</article>'
     ).join("");
   }
+  // La nube acaba de repintar «Sobre mí» y los testimonios: volver a preparar los efectos
+  if(window.fxReactivar) window.fxReactivar();
 
   // Galería desde la nube: fotos (con visor) y videos (enlace con botón de play)
   const gals = gs.docs.map(d=>d.data()).sort(byOrder);
@@ -3568,5 +3610,27 @@ var GARANTIA_URL = "/garantia";
   });
 })();
 </script>
+<script>
+/* Efectos de scroll: efectos.js prepara lo que encuentra al cargar, pero la nube
+   repinta los testimonios y «Sobre mí» unos instantes despues. fxReactivar() vuelve
+   a ejecutar efectos.js sobre el contenido nuevo, sin tener que modificar ese archivo. */
+(function(){
+  function medirTarjetas(){
+    document.querySelectorAll('.fx-stack .fx-card').forEach(function(c){
+      c.classList.toggle('fx-alta', c.offsetHeight > window.innerHeight * 0.66);
+    });
+  }
+  window.fxReactivar = function(){
+    var s = document.createElement('script');
+    s.src = 'efectos.js';
+    document.body.appendChild(s);
+    medirTarjetas();
+  };
+  medirTarjetas();
+  window.addEventListener('load', medirTarjetas);
+  window.addEventListener('resize', medirTarjetas);
+})();
+</script>
+<script src="efectos.js" defer></script>
 </body>
 </html>
